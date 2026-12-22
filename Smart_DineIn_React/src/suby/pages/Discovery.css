@@ -1,0 +1,35 @@
+.discover { color:#212c27; background:#fffdf9; min-height:100vh; }
+.discover .topBarSection { position:sticky; width:100%; box-sizing:border-box; padding:0 max(4%, (100% - 1120px)/2); box-shadow:0 1px 0 #dedfd8; flex-wrap:wrap; }
+.discover .companyTitle h2 { color:#bd411b; margin:16px 0; }
+.discover .searchBar { display:none; }
+.discover main { width:min(92%,1120px); margin:auto; padding:28px 0 72px; }
+.discover header { background:radial-gradient(circle at 95% 100%,#efac51 0 15%,transparent 15.2%),radial-gradient(circle at 84% 0,#bb4822 0 18%,transparent 18.2%),#163f33; padding:clamp(22px,4vw,48px); border-radius:24px; color:white; }
+.discover header strong { color:#ffce84; letter-spacing:3px; font-size:12px; }
+.discover h1 { font: bold clamp(30px,4.6vw,56px)/1.08 Georgia,serif; margin:10px 0 24px; max-width:70%; }
+.discover label { display:flex; align-items:center; gap:12px; background:white; color:#a23816; border-radius:12px; padding:14px; max-width:480px; }
+.discover input { border:0; font:inherit; width:100%; min-width:0; }
+.discover nav { display:flex; overflow:auto; gap:24px; justify-content:space-between; padding:24px 4px; border-bottom:1px solid #ddd; }
+.discover main a { text-decoration:none; color:inherit; }
+.discover nav a { text-align:center; font-weight:600; font-size:14px; }
+.discover nav img { display:block; border-radius:50%; object-fit:cover; margin-bottom:6px; }
+.discover main a:hover { color:#a23816; }
+.discover .choices { display:flex; gap:8px; flex-wrap:wrap; }
+.discover main button { border:1px solid #cecfc9; background:white; color:#193e32; border-radius:32px; cursor:pointer; font:inherit; font-size:14px; text-transform:capitalize; padding:10px 16px; }
+.discover main button[aria-pressed=true] { background:#174234; color:white; }
+.discover .places { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr)); gap:28px 20px; }
+.discover article { position:relative; color:#56635e; overflow-wrap:anywhere; font-size:14px; }
+.discover article button { position:absolute; right:10px; top:10px; width:44px; height:44px; padding:0; font-size:18px; }
+.discover article h3 { margin:12px 0 4px; font-size:19px; color:#152b22; }
+.discover article span { text-transform:capitalize; }
+.discover .cover { position:relative; aspect-ratio:1.65; border-radius:18px; overflow:hidden; background:linear-gradient(120deg,#e4eada,#ffddad); }
+.discover .cover img { width:100%; height:100%; object-fit:cover; }
+.discover .cover b { position:absolute; bottom:10px; left:10px; background:#983510; color:white; padding:5px 12px; border-radius:8px; }
+@media(max-width:700px) {
+  .discover .companyTitle h2 { font-size:17px; }
+  .discover .topBarRight, .discover .userAuth { gap:8px; }
+  .discover .authLink { padding:8px 2px; font-size:13px; }
+  .discover .authDivider, .discover .userGreeting { display:none; }
+  .discover header { background:#163f33; }
+  .discover h1 { max-width:100%; }
+  .discover input { font-size:15px; }
+}

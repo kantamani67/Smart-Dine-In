@@ -1,136 +1,63 @@
 # Smart Dine-In
 
-Smart Dine-In is a MERN stack based online food ordering web application developed as a major academic project.  
-The project is inspired by platforms like Swiggy and focuses on implementing core functionalities such as vendor authentication, restaurant (firm) management, and frontend–backend integration.
+Browse Hyderabad restaurants by dish, cuisine or neighbourhood, save favourites and open a menu. The customer app includes a cart and simulated checkout. It does not submit a paid order or reserve a table.
 
-The main goal of this project is to understand how a real-world full-stack application is designed, developed, and managed using modern web technologies.
+## Restaurant discovery
 
----
+The redesigned homepage loads the restaurant directory once per production page load. The previous page fetched it separately for search, chains and listings. The new layout combines these into a single searchable grid.
 
-## Project Overview
+- Search for a name, area or cuisine. For example, “south indian” matches “south-indian”.
+- Combine a cuisine with Saved to narrow the list. Hearts are stored in the current browser and shared across accounts using that browser profile.
+- Select All to clear every filter. If the directory fails to load, use Try again.
+- Choose a dish to open the existing dish results page.
 
-The application is divided into three main parts:
-- Backend server built using Node.js and Express
-- User-facing frontend built using React
-- Vendor/Admin dashboard built using React
+## Run locally
 
-The backend exposes REST APIs that are consumed by the frontend applications. MongoDB is used as the database to store vendors and firm-related data. Authentication is handled using JSON Web Tokens (JWT).
+Use Node.js 22 and npm. Run each service in its own terminal from the repository root.
 
----
+### API
 
-## Features Implemented
+Create `Backend_Nodejs_Suby/.env` with `MONGO_URI` and `JWT_SECRET`. Use your own MongoDB connection and a private random secret. Keep this file out of Git.
 
-### Vendor Module
-- Vendor registration and login
-- Password hashing using bcryptjs
-- JWT-based authentication
-- Secure access to protected routes
-
-### Firm Module
-- Add restaurant (firm) details
-- Upload firm images using Multer
-- Associate firms with vendors (one-to-many relationship)
-- Store and retrieve data from MongoDB
-
-### Frontend
-- User interface built using React and Vite
-- Separate vendor dashboard
-- API integration using fetch/axios
-- Component-based structure
-
----
-
-## Technologies Used
-
-### Frontend
-- React.js
-- Vite
-- JavaScript
-- HTML and CSS
-
-### Backend
-- Node.js
-- Express.js
-- MongoDB Atlas
-- Mongoose
-- JSON Web Tokens (JWT)
-- Multer
-- bcryptjs
-
-### Tools
-- Git and GitHub
-- Postman
-- MongoDB Compass
-- Visual Studio Code
-
-## Authentication Flow
-
-- Vendor logs in using email and password.
-- On successful login, a JSON Web Token (JWT) is generated.
-- The JWT token is sent in the request headers for protected routes.
-- A middleware verifies the token before allowing access to secured APIs.
-
----
-
-## Learning Outcomes
-
-Through this project, I gained practical experience in:
-
-- Building RESTful APIs using Node.js and Express
-- Implementing authentication and authorization using JWT
-- Handling file uploads with Multer
-- Designing MongoDB schemas and relationships using Mongoose
-- Debugging real-world backend issues
-- Resolving Git and version control challenges
-- Managing a monorepo structure in GitHub
-
----
-
-## Future Scope
-
-The project can be extended further by implementing:
-
-- Online payment gateway integration
-- Delivery partner module
-- Real-time order tracking
-- Admin analytics and reporting dashboard
-
----
-
-## Author
-
-**Pardhiv Chebrolu**  
-B.Tech – Artificial Intelligence & Data Science  
-
-GitHub:  
-https://github.com/Pardhiv-Chebrolu
-
----
-
-## Note
-
-This project has been developed purely for educational and learning purposes.
-
-
-
-## How to Run the Project Locally
-
-```bash
+```sh
 cd Backend_Nodejs_Suby
 npm install
-npm run dev
+npm start
+```
 
+### Customer website
 
-Create a .env file and add:
+Set `VITE_API_URL=http://localhost:4000` in `Smart_DineIn_React/.env.local` to use the local API. Without this setting, the client uses the existing hosted API. Restart Vite after changing it.
 
-MONGO_URI=your_mongodb_uri
-JWT_SECRET=your_secret_key
-
+```sh
 cd Smart_DineIn_React
 npm install
 npm run dev
+```
 
+The directory needs vendors with associated restaurants. A fresh database will show an empty list.
+
+### Vendor dashboard
+
+```sh
 cd React_Suby_Backend_Dashboard
 npm install
 npm run dev
+```
 
+Check the dashboard’s API address before adding restaurant data. The customer app’s environment setting applies only to that app.
+
+## Check the customer app
+
+```sh
+cd Smart_DineIn_React
+node --test src/suby/discovery.test.js
+npm run build
+npm run preview
+```
+
+In the preview, open the Network panel and filter for `all-vendors`. Refresh the homepage and check for one request. Typing, filtering and saving should cause no further directory requests.
+
+## Credits
+
+Original academic project by [Pardhiv Chebrolu](https://github.com/Pardhiv-Chebrolu). This [adaptation](https://github.com/kantamani67/Smart-Dine-In) is maintained by [kantamani67](https://github.com/kantamani67). The homepage redesign, shared restaurant loading, favourites and discovery tests are additions in this version.
